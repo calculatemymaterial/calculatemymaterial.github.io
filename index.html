@@ -12,10 +12,19 @@
 <meta property="og:title" content="CalculateMyMaterial — Mulch, Gravel, Concrete &amp; Paint Calculators">
 <meta property="og:description" content="How many bags do you need to buy? Free home and garden material calculators with bags-to-buy answers, bulk comparisons, costs and a printable shopping list.">
 <meta property="og:url" content="https://calculatemymaterial.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://calculatemymaterial.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CalculateMyMaterial — Material Calculators">
 <meta name="twitter:description" content="Free mulch, gravel, topsoil, concrete bag and paint calculators. Bags to buy, tons, cubic yards, gallons and costs.">
-<link rel="icon" href="data:,">
+<meta name="twitter:image" content="https://calculatemymaterial.github.io/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <title>CalculateMyMaterial — Mulch, Gravel, Concrete Bag &amp; Paint Calculators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +65,7 @@ a{color:var(--green-d)}
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);min-height:40px}
-.brand svg{flex:none}
+.brand img{height:40px;width:auto;flex:none}
 .topbar nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
 .topbar nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 10px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
 .topbar nav a:hover,.topbar nav a.on{color:var(--green-d);background:var(--green-soft)}
@@ -262,6 +271,13 @@ footer a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block
    "@type": "WebSite",
    "name": "CalculateMyMaterial",
    "url": "https://calculatemymaterial.github.io/",
+   "logo": "https://calculatemymaterial.github.io/logo.png",
+   "publisher": {
+    "@type": "Organization",
+    "name": "CalculateMyMaterial",
+    "url": "https://calculatemymaterial.github.io/",
+    "logo": "https://calculatemymaterial.github.io/logo.png"
+   },
    "description": "Free home and garden material calculators: mulch, gravel, topsoil, sand, concrete bags and paint."
   },
   {
@@ -346,7 +362,7 @@ footer a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#/">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 25V13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13C14 8 10.5 4.5 5 4c.4 5.6 3.6 9 9 9Z" fill="currentColor"/><path d="M14 11c0-4.4 3-7.6 8-8-.3 5-3.2 8-8 8Z" fill="#ffc93c"/></svg>
+      <img src="logo.png" alt="CalculateMyMaterial logo" width="56" height="40">
       CalculateMyMaterial
     </a>
     <nav aria-label="Calculators">
