@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Free home and garden material calculators: mulch, gravel, topsoil, sand, concrete bags and paint. Get bags to buy, bulk quantities, cost estimates and a printable shopping list. US and UK units.">
+<link rel="icon" href="data:,">
+<title>CalculateMyMaterial — How Much Material Do You Need to Buy?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking first paint: the page opens instantly in a
+     system font, then swaps to Libre Franklin when it arrives. A slow or
+     unreachable Google Fonts can no longer leave a blank screen. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#eef2ea; --surface:#ffffff; --surface2:#f6f8f3; --ink:#1b2a1d; --muted:#5a6b5d;
+  --line:#d8e0d2; --green:#2e6b34; --green-d:#1f4d24; --green-soft:#e2edda;
+  --terra:#b9552a; --terra-soft:#f7e3d8; --amber:#8a6d1a; --amber-soft:#f5ecc8;
+  --shadow:0 1px 2px rgba(27,42,29,.06),0 8px 24px -12px rgba(27,42,29,.18);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f150f; --surface:#182118; --surface2:#1e2a1f; --ink:#e8f0e6; --muted:#a3b5a4;
+    --line:#2c3a2d; --green:#7cc488; --green-d:#a5d8ae; --green-soft:#22351f;
+    --terra:#e08a5f; --terra-soft:#3a2618; --amber:#e3c96a; --amber-soft:#38300f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--green-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);min-height:40px}
+.brand svg{flex:none}
+.topbar nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 10px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.topbar nav a:hover,.topbar nav a.on{color:var(--green-d);background:var(--green-soft)}
+.unit-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.unit-toggle button{border:0;background:transparent;font-weight:700;font-size:.88rem;padding:7px 14px;border-radius:999px;min-height:36px;color:var(--muted)}
+.unit-toggle button.on{background:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.unit-toggle button.on{color:#0f150f}}
+.list-btn{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;font-weight:700;font-size:.9rem;padding:8px 16px;min-height:42px;display:inline-flex;gap:7px;align-items:center}
+.list-btn .count{background:var(--terra);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;padding:0 6px}
+@media (prefers-color-scheme:dark){.list-btn .count{color:#1c1008}}
+
+/* ---------- hero / home ---------- */
+.hero{padding:34px 0 8px;display:grid;gap:22px}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;padding:52px 0 18px}}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.hero h1 .hl{color:var(--green-d);box-shadow:inset 0 -.32em 0 var(--green-soft)}
+.hero p.lede{font-size:1.08rem;color:var(--muted);margin:0 0 20px;max-width:34rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hero-points li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:600}
+.hero-art{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.hero-art figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
+.layer-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.85rem;font-weight:600}
+.layer-bar{height:20px;border-radius:6px;flex:1}
+.layer-row span:first-child{width:74px;text-align:right;color:var(--muted)}
+.layer-row span:last-child{width:86px}
+
+.section-h{font-size:1.35rem;letter-spacing:-.015em;margin:34px 0 4px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--green)}
+.card .ic{width:46px;height:46px;border-radius:13px;background:var(--green-soft);display:flex;align-items:center;justify-content:center}
+.card h3{margin:2px 0 0;font-size:1.12rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.94rem;flex:1}
+.card .eg{background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:8px 11px;font-size:.86rem}
+.card .go{font-weight:700;color:var(--green-d);font-size:.94rem}
+.steps{display:grid;gap:14px;margin:6px 0 8px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--terra);font-size:.9rem}
+.step h3{margin:6px 0 6px;font-size:1.02rem}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---------- calculator layout ---------- */
+.view{display:none}
+.view.active{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;color:var(--green-d);padding:10px 2px;min-height:42px}
+.calc-head h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.02em;margin:2px 0 8px;line-height:1.12}
+.calc-head p{color:var(--muted);margin:0 0 20px;max-width:44rem;font-size:1.02rem}
+.calc-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.calc-grid{grid-template-columns:1fr 380px}.result-card{position:sticky;top:84px}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.panel h2{font-size:1.05rem;margin:0 0 14px;letter-spacing:-.01em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.86rem;font-weight:700}
+.field label .unit{color:var(--muted);font-weight:600}
+.field .hint{font-size:.78rem;color:var(--muted)}
+.inwrap{position:relative}
+.inwrap .prefix{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.field input,.field select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);padding:10px 12px;font-size:1.05rem;font-weight:600}
+.field input.has-prefix{padding-left:28px}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--surface2);gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:9px;min-height:40px;color:var(--muted)}
+.seg button.on{background:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.seg button.on{color:#0f150f}}
+.toggle-row{display:flex;flex-wrap:wrap;gap:9px}
+.tgl{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.9rem;min-height:44px;color:var(--muted)}
+.tgl[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green-d)}
+.adv{margin-top:16px;border-top:1px dashed var(--line);padding-top:6px}
+.adv summary{font-weight:700;cursor:pointer;padding:10px 0;min-height:42px;color:var(--green-d)}
+.adv .fields{margin-top:6px}
+
+/* result */
+.result-card{background:var(--green-d);color:#f2f7ee;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.result-card{background:#1d3320;color:#e8f0e6;border:1px solid var(--line)}}
+.result-card .r-label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result-card .r-head{font-size:clamp(1.7rem,5.4vw,2.25rem);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:6px 0 4px}
+.result-card .r-sub{opacity:.88;margin:0 0 16px;font-size:.96rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+@media (prefers-color-scheme:dark){.stat{background:rgba(255,255,255,.06)}}
+.stat .k{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.72}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.06rem;margin-top:2px}
+.verdict{background:rgba(255,255,255,.1);border-radius:12px;padding:11px 13px;font-size:.92rem;margin-bottom:16px}
+@media (prefers-color-scheme:dark){.verdict{background:rgba(255,255,255,.06)}}
+.add-btn{width:100%;border:0;background:var(--terra);color:#fff;font-weight:800;font-size:1rem;border-radius:13px;padding:15px;min-height:54px}
+@media (prefers-color-scheme:dark){.add-btn{color:#1c1008}}
+.add-btn:active{transform:scale(.99)}
+.result-note{font-size:.8rem;opacity:.75;margin:11px 0 0;text-align:center}
+
+/* sticky mobile bar */
+.sticky-bar{display:none}
+.sticky-bar[hidden]{display:none!important}
+@media(max-width:760px){
+  .topbar nav{display:none}
+  .brand{font-size:.95rem}
+  .list-btn{padding:8px 12px}
+}
+@media(max-width:899px){
+  .sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:39;gap:10px;align-items:center;
+    background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-bar .sb-head{font-weight:800;font-size:.98rem;line-height:1.25;flex:1}
+  .sticky-bar .sb-head small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+  .sticky-bar button{border:0;background:var(--terra);color:#fff;font-weight:800;border-radius:12px;padding:13px 16px;min-height:50px;flex:none}
+  @media (prefers-color-scheme:dark){.sticky-bar button{color:#1c1008}}
+  body.has-sticky{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* ---------- content blocks ---------- */
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;box-shadow:var(--shadow)}
+.block h2{font-size:1.18rem;letter-spacing:-.015em;margin:0 0 10px}
+.block p{margin:0 0 10px;color:var(--ink)}
+.block p:last-child{margin-bottom:0}
+.block .muted{color:var(--muted)}
+.formula{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:13px 15px;font-family:"IBM Plex Mono",monospace;font-size:.92rem;margin:12px 0;overflow-wrap:anywhere}
+table.qty{width:100%;border-collapse:collapse;font-size:.93rem}
+table.qty th,table.qty td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+table.qty th:first-child,table.qty td:first-child{text-align:left}
+table.qty thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.qty tbody tr{cursor:pointer}
+table.qty tbody tr:hover{background:var(--green-soft)}
+table.qty td.buy{font-weight:800;color:var(--green-d)}
+.table-note{font-size:.84rem;color:var(--muted);margin-top:10px}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq:last-of-type{border-bottom:0}
+details.faq summary{font-weight:700;cursor:pointer;padding:14px 2px;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:1.3rem;color:var(--green-d);flex:none}
+details.faq[open] summary::after{content:"–"}
+details.faq p{color:var(--muted);padding:0 2px 15px;margin:0}
+.sources{font-size:.88rem;color:var(--muted)}
+.sources li{margin-bottom:5px}
+.disclaimer{background:var(--amber-soft);border-radius:12px;padding:13px 15px;font-size:.9rem;margin-top:14px}
+.related{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.related a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.related a:hover{border-color:var(--green)}
+
+/* ---------- shopping list ---------- */
+.list-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:11px;box-shadow:var(--shadow)}
+.list-item .li-main{flex:1}
+.list-item h3{margin:0 0 3px;font-size:1.02rem}
+.list-item p{margin:0;color:var(--muted);font-size:.9rem}
+.list-item .li-cost{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;white-space:nowrap}
+.rm-btn{border:1.5px solid var(--line);background:transparent;border-radius:10px;min-width:42px;min-height:42px;font-size:1.05rem;color:var(--muted)}
+.list-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:13px;padding:13px 20px;font-weight:800;min-height:52px;font-size:.98rem}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0f150f}}
+.btn.danger{color:var(--terra)}
+.total-row{display:flex;justify-content:space-between;align-items:center;background:var(--green-soft);border-radius:var(--radius);padding:17px 20px;font-weight:800;font-size:1.08rem}
+.total-row .mono{font-size:1.2rem}
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 22px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--ink);margin:0 0 6px}
+#printSheet{display:none;background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:18px}
+body.printable #printSheet{display:block}
+#printSheet h2{margin:0 0 4px}
+#printSheet table{width:100%;border-collapse:collapse;margin-top:14px}
+#printSheet th,#printSheet td{border-bottom:1px solid #ccc;padding:9px 6px;text-align:left}
+#printSheet td:last-child,#printSheet th:last-child{text-align:right}
+#printSheet .ps-total{font-weight:800;font-size:1.1rem;text-align:right;margin-top:14px}
+#printSheet .ps-note{color:#555;font-size:.85rem;margin-top:16px}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+footer a{font-weight:600;text-decoration:none;padding:6px 0;display:inline-block;min-height:32px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;
+  background:var(--ink);color:var(--bg);font-weight:700;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:92vw;text-align:center;font-size:.94rem}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:899px){body.has-sticky .toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+@media print{
+  .topbar,.sticky-bar,.toast,footer,.list-actions,.back,.calc-grid,.block,.related,.hero,.cards,.steps,.section-h,.section-sub,.rm-btn{display:none!important}
+  body{background:#fff;padding:0}
+  #printSheet{display:block!important;border:0;padding:0;margin:0}
+  .view{display:none!important}
+  #view-list{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 25V13" stroke="#2e6b34" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13C14 8 10.5 4.5 5 4c.4 5.6 3.6 9 9 9Z" fill="#2e6b34"/><path d="M14 11c0-4.4 3-7.6 8-8-.3 5-3.2 8-8 8Z" fill="#7cc488"/></svg>
+      CalculateMyMaterial
+    </a>
+    <nav aria-label="Calculators">
+      <a href="#/mulch" data-nav="mulch">Mulch</a>
+      <a href="#/gravel" data-nav="gravel">Gravel</a>
+      <a href="#/topsoil-sand" data-nav="topsoil-sand">Topsoil &amp; Sand</a>
+      <a href="#/concrete" data-nav="concrete">Concrete</a>
+      <a href="#/paint" data-nav="paint">Paint</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Units">
+      <button type="button" id="unitUs" class="on" aria-pressed="true">US · ft</button>
+      <button type="button" id="unitUk" aria-pressed="false">UK · m</button>
+    </div>
+    <button type="button" class="list-btn" id="listBtn">Shopping list <span class="count" id="listCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div>
+      <h1>How much do you <span class="hl">need to buy?</span></h1>
+      <p class="lede">Measure your bed, path, slab or room. Get the answer that matters in the store: how many bags or cans to put in the cart, what bulk delivery would take instead, and roughly what it will cost.</p>
+      <ul class="hero-points">
+        <li>Bags-to-buy answers</li>
+        <li>US &amp; UK units</li>
+        <li>Editable prices</li>
+        <li>Printable shopping list</li>
+        <li>No sign-up</li>
+      </ul>
+    </div>
+    <figure class="hero-art" style="margin:0">
+      <div class="layer-row"><span>Mulch</span><div class="layer-bar" style="background:#8a5a34"></div><span>2–3 in deep</span></div>
+      <div class="layer-row"><span>Topsoil</span><div class="layer-bar" style="background:#5c4630"></div><span>4–6 in deep</span></div>
+      <div class="layer-row"><span>Sand</span><div class="layer-bar" style="background:#dcb96a"></div><span>1 in bedding</span></div>
+      <div class="layer-row"><span>Gravel</span><div class="layer-bar" style="background:#9aa3a0"></div><span>2–4 in deep</span></div>
+      <div class="layer-row"><span>Concrete</span><div class="layer-bar" style="background:#c3c8c4"></div><span>4 in slab</span></div>
+      <figcaption>Typical depths. Every calculator lets you change them.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="section-h">Pick your material</h2>
+  <p class="section-sub">Five calculators, each built around one question: how many do I buy?</p>
+  <div class="cards">
+    <a class="card" href="#/mulch">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2e6b34" stroke-width="1.8" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13C12 8.5 8.8 5.4 4 5c.4 4.8 3.2 8 8 8Z" fill="#2e6b34" stroke="none"/><path d="M12 11c0-4 2.7-6.8 7-7-.3 4.4-2.8 7-7 7Z" fill="#7cc488" stroke="none"/><path d="M3 21h18"/></svg></span>
+      <h3>Mulch Calculator</h3>
+      <p>Bags or bulk for garden beds and borders, with waste allowance and cost.</p>
+      <span class="eg">100 sq ft at 3 in deep → <strong>13 bags</strong> (2 cu ft)</span>
+      <span class="go">Calculate mulch →</span>
+    </a>
+    <a class="card" href="#/gravel">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2e6b34" stroke-width="1.8"><circle cx="7" cy="16" r="3.4"/><circle cx="15.5" cy="17.5" r="2.8"/><circle cx="11" cy="10.5" r="3"/><circle cx="18" cy="10" r="2.2"/></svg></span>
+      <h3>Gravel Calculator</h3>
+      <p>Cubic yards, tons and 0.5 cu ft bags for paths, driveways and drainage.</p>
+      <span class="eg">100 sq ft at 2 in deep → <strong>about 0.9 tons</strong></span>
+      <span class="go">Calculate gravel →</span>
+    </a>
+    <a class="card" href="#/topsoil-sand">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2e6b34" stroke-width="1.8" stroke-linecap="round"><path d="M3 8c3-2 6-2 9 0s6 2 9 0"/><path d="M3 13c3-2 6-2 9 0s6 2 9 0"/><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/></svg></span>
+      <h3>Topsoil &amp; Sand Calculator</h3>
+      <p>Raised beds, levelling a lawn, paver bedding — bags and bulk in one tool.</p>
+      <span class="eg">4×8 ft raised bed, 6 in fill → <strong>16 cu ft</strong></span>
+      <span class="go">Calculate topsoil &amp; sand →</span>
+    </a>
+    <a class="card" href="#/concrete">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2e6b34" stroke-width="1.8"><rect x="3" y="13" width="18" height="6" rx="1"/><path d="M3 16h18M8 13v6M16 13v6" stroke-linecap="round"/><path d="M7 9.5 12 5l5 4.5" stroke-linecap="round"/></svg></span>
+      <h3>Concrete Bags Calculator</h3>
+      <p>60 lb and 80 lb bags for slabs and pads, with 10% waste built in.</p>
+      <span class="eg">10×10 ft slab, 4 in thick → <strong>62 bags</strong> (80 lb)</span>
+      <span class="go">Calculate concrete →</span>
+    </a>
+    <a class="card" href="#/paint">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2e6b34" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="13" height="6" rx="1.5"/><path d="M17 7h2.5v4H12v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/></svg></span>
+      <h3>Paint Calculator</h3>
+      <p>Gallons, primer and the exact cans to buy for any room, doors and windows deducted.</p>
+      <span class="eg">12×12 ft room, 2 coats → <strong>about 2 gallons</strong></span>
+      <span class="go">Calculate paint →</span>
+    </a>
+    <a class="card" href="#/list">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b9552a" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h13v18H6z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+      <h3>Your Shopping List</h3>
+      <p>Add results from any calculator, see the total, then copy it or print it for the store.</p>
+      <span class="eg">Works across all five calculators</span>
+      <span class="go">Open shopping list →</span>
+    </a>
+  </div>
+
+  <h2 class="section-h">How it works</h2>
+  <p class="section-sub">The same three steps on every calculator.</p>
+  <div class="steps">
+    <div class="step"><span class="n">STEP 1</span><h3>Measure once</h3><p>Length, width and depth in feet and inches — or switch to metres and centimetres with the US/UK toggle at the top.</p></div>
+    <div class="step"><span class="n">STEP 2</span><h3>Get bags to buy</h3><p>The headline is always the purchase: bags, tons, bulk yards or cans — rounded up, with a waste allowance you control.</p></div>
+    <div class="step"><span class="n">STEP 3</span><h3>Take the list</h3><p>Edit prices to match your store, add each result to one shopping list, then copy or print it before you leave home.</p></div>
+  </div>
+
+  <div class="block">
+    <h2>Before you order</h2>
+    <p>These calculators give planning estimates. Bag yields, coverage rates and material densities vary by brand, moisture and how level your ground is, so always check the label on the bag or tin and confirm bulk quantities with your supplier before ordering. Prices shown are editable examples, not live quotes — type in your store's price for a true total.</p>
+  </div>
+</section>
+
+<!-- ================= MULCH ================= -->
+<!-- Blogger note: this whole section + its compute function is self-contained. -->
+<section class="view" id="view-mulch" data-calc="mulch">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Mulch Calculator</h1>
+    <p>How many bags of mulch do you need? Enter your bed size and depth — get 2 cu ft bags to buy, the bulk cubic-yard option, and the cost either way.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>Your garden bed</h2>
+      <div class="fields">
+        <div class="field"><label>Length <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="length" data-kind="length" value="20"></div>
+        <div class="field"><label>Width <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="width" data-kind="length" value="5"></div>
+        <div class="field"><label>Mulch depth <span class="unit" data-unit="depth">(in)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="depth" data-kind="depth" value="3"><span class="hint" data-depth-hint>2–3 in suits most beds</span></div>
+        <div class="field"><label>Waste / settling</label>
+          <select data-f="waste"><option value="0">0% — exact</option><option value="5">5%</option><option value="10" selected>10% — recommended</option><option value="15">15%</option></select>
+        </div>
+        <div class="field"><label>Price per bag <span class="unit">(example — edit)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bagPrice" data-us="4" data-uk="6" value="4"></div></div>
+        <div class="field"><label>Bulk price <span class="unit" data-bulk-unit>per cu yd</span> <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bulkPrice" data-us="45" data-uk="70" value="45"></div></div>
+      </div>
+      <details class="adv"><summary>Bag size &amp; delivery</summary>
+        <div class="fields">
+          <div class="field"><label>Bag size <span class="unit" data-bagsize-unit>(cu ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="bagSize" data-us="2" data-uk="50" value="2"><span class="hint" data-bagsize-hint>US bags are usually 2 or 3 cu ft</span></div>
+          <div class="field"><label>Bulk delivery fee <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="delivery" data-us="50" data-uk="40" value="50"></div></div>
+        </div>
+      </details>
+    </div>
+    <div class="result-card" aria-live="polite">
+      <div class="r-label">Buy this</div>
+      <div class="r-head" data-r="head">—</div>
+      <p class="r-sub" data-r="sub"></p>
+      <div class="stat-grid" data-r="stats"></div>
+      <div class="verdict" data-r="verdict"></div>
+      <button type="button" class="add-btn" data-add>Add bags to shopping list</button>
+      <p class="result-note">Rounded up to whole bags. Keep the receipt — unopened bags usually return easily.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Common bed sizes — bags needed</h2>
+    <p class="muted">Tap a row to load that size into the calculator. Figures include 10% waste.</p>
+    <div data-table></div>
+  </div>
+  <div class="block">
+    <h2>Worked example</h2>
+    <p>A bed 10 ft × 10 ft (100 sq ft) mulched 3 inches deep:</p>
+    <div class="formula">100 sq ft × 3 in ÷ 12 = 25 cu ft = 0.93 cu yd<br>25 ÷ 2 cu ft per bag = 12.5 → <strong>13 bags</strong> (before waste)<br>With 10% waste: 27.5 cu ft → <strong>14 bags</strong>, or 1 cu yd bulk</div>
+    <p class="muted">In metric: 9.3 m² at 7.5 cm deep is about 0.7 m³ — roughly fourteen 50-litre bags, or just under 1 m³ loose.</p>
+    <h2 style="margin-top:22px">Formula &amp; sources</h2>
+    <div class="formula">Cubic feet = area (sq ft) × depth (in) ÷ 12<br>Cubic yards = area × depth ÷ 324 · Bags = ceil(cu ft × (1 + waste) ÷ bag size)</div>
+    <p>One cubic yard covers 324 sq ft at 1 inch, 162 at 2 inches, 108 at 3 inches and 81 at 4 inches. Extension guidance (Clemson, Penn State, University of Minnesota) puts coarse mulch at 2–4 inches and fine mulch at 1–2 inches, kept a few inches away from trunks and stems.</p>
+    <ul class="sources">
+      <li>Coverage chart and extension depth guidance: <a href="https://measurethenbuild.com/landscaping/guides/mulch-coverage-chart/" target="_blank" rel="noopener">measurethenbuild.com</a> (citing Clemson Extension)</li>
+    </ul>
+    <div class="disclaimer"><strong>Planning estimate only.</strong> Mulch settles and bag volumes vary by brand. Check the bag label and confirm bulk quantities with your supplier before ordering.</div>
+  </div>
+  <div class="block">
+    <h2>Mulch questions</h2>
+    <details class="faq"><summary>How many bags of mulch for 100 sq ft?</summary><p>At 3 inches deep you need 25 cu ft, which is 13 bags of 2 cu ft — 14 bags with a 10% waste allowance. At 2 inches it drops to 9 bags; at 4 inches it rises to 17.</p></details>
+    <details class="faq"><summary>How deep should mulch be?</summary><p>2–3 inches works for most beds. Coarse bark can go to 4 inches; fine mulch should stay at 1–2 inches so water still reaches the soil. Keep mulch pulled back from trunks — piled “mulch volcanoes” rot bark.</p></details>
+    <details class="faq"><summary>Bags or bulk mulch — which is cheaper?</summary><p>Bulk usually wins past about 2 cubic yards (27 bags), even after a delivery fee. The verdict box above compares both using your prices. Bags win for small top-ups and when you have no space for a dumped pile.</p></details>
+    <details class="faq"><summary>How often does mulch need topping up?</summary><p>Organic mulch breaks down over a season. Most beds need a 1-inch top-up each spring rather than a full re-mulch — set the depth to 1 inch to estimate a refresh.</p></details>
+  </div>
+  <nav class="related" aria-label="Related calculators">
+    <a href="#/gravel">Gravel calculator</a><a href="#/topsoil-sand">Topsoil &amp; sand</a><a href="#/paint">Paint calculator</a><a href="#/list">Shopping list</a>
+  </nav>
+</section>
+
+<!-- ================= GRAVEL ================= -->
+<section class="view" id="view-gravel" data-calc="gravel">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Gravel Calculator</h1>
+    <p>How much gravel for a path, driveway or drainage trench? Get cubic yards, tons to order, and 0.5 cu ft bags if you are buying small.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>Your area</h2>
+      <div class="fields">
+        <div class="field"><label>Length <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="length" data-kind="length" value="20"></div>
+        <div class="field"><label>Width <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="width" data-kind="length" value="4"></div>
+        <div class="field"><label>Gravel depth <span class="unit" data-unit="depth">(in)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="depth" data-kind="depth" value="3"><span class="hint" data-depth-hint>Paths 2 in · driveways 3–4 in</span></div>
+        <div class="field"><label>Compaction / waste</label>
+          <select data-f="waste"><option value="0">0% — exact</option><option value="5">5%</option><option value="10" selected>10% — recommended</option><option value="15">15%</option></select>
+        </div>
+        <div class="field"><label>Price per bag <span class="unit">(example — edit)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bagPrice" data-us="6" data-uk="5" value="6"></div></div>
+        <div class="field"><label>Bulk price <span class="unit" data-bulk-unit>per ton</span> <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bulkPrice" data-us="55" data-uk="65" value="55"></div></div>
+      </div>
+      <details class="adv"><summary>Density, bag size &amp; delivery</summary>
+        <div class="fields">
+          <div class="field"><label>Density <span class="unit" data-density-unit>(tons per cu yd)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="density" data-us="1.4" data-uk="1.6" value="1.4"><span class="hint">Pea gravel ≈1.35 · crusher run ≈1.5–1.6. Ask your supplier.</span></div>
+          <div class="field"><label>Bag size <span class="unit" data-bagsize-unit>(cu ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="bagSize" data-us="0.5" data-uk="25" value="0.5"><span class="hint" data-bagsize-hint>US gravel bags are usually 0.5 cu ft</span></div>
+          <div class="field"><label>Bulk delivery fee <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="delivery" data-us="60" data-uk="45" value="60"></div></div>
+        </div>
+      </details>
+    </div>
+    <div class="result-card" aria-live="polite">
+      <div class="r-label">Buy this</div>
+      <div class="r-head" data-r="head">—</div>
+      <p class="r-sub" data-r="sub"></p>
+      <div class="stat-grid" data-r="stats"></div>
+      <div class="verdict" data-r="verdict"></div>
+      <button type="button" class="add-btn" data-add>Add to shopping list</button>
+      <p class="result-note">Tons are rounded up to the nearest half ton — the way most yards sell it.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Common areas — tons &amp; bags</h2>
+    <p class="muted">Tap a row to load that area. Figures include 10% compaction.</p>
+    <div data-table></div>
+  </div>
+  <div class="block">
+    <h2>Worked example</h2>
+    <p>A path 20 ft × 4 ft (80 sq ft) at 3 inches deep:</p>
+    <div class="formula">80 sq ft × 3 in ÷ 324 = 0.74 cu yd<br>× 1.4 tons/cu yd = 1.04 tons → with 10% compaction ≈ <strong>1.5 tons</strong> ordered<br>In bags: 22 cu ft ÷ 0.5 = <strong>44 bags</strong> — bulk is far cheaper at this size</div>
+    <p class="muted">In metric: 7.4 m² at 7.5 cm is about 0.56 m³, roughly 0.9 tonnes — just over one 850 kg bulk bag.</p>
+    <h2 style="margin-top:22px">Formula &amp; sources</h2>
+    <div class="formula">Cubic yards = area (sq ft) × depth (in) ÷ 324<br>Tons = cu yd × density · Bags = ceil(cu ft × (1 + waste) ÷ bag size)</div>
+    <p>Gravel density runs about 1.3–1.6 US tons per cubic yard depending on stone type and moisture; 1.4 is a safe planning figure. In the UK, gravel is about 1.5–1.7 tonnes per m³ and a bulk bag holds roughly 850 kg (≈0.53 m³, covering about 10.6 m² at 50 mm).</p>
+    <ul class="sources">
+      <li>Density ranges: <a href="https://www.concretecalcus.com/gravel-calculator/" target="_blank" rel="noopener">concretecalcus.com</a></li>
+      <li>UK bulk bag sizes: <a href="https://www.howmuchtobuy.co.uk/gravel-calculator" target="_blank" rel="noopener">howmuchtobuy.co.uk</a></li>
+    </ul>
+    <div class="disclaimer"><strong>Planning estimate only.</strong> Density varies with stone type and moisture. Confirm the tons-per-yard figure with your supplier before ordering.</div>
+  </div>
+  <div class="block">
+    <h2>Gravel questions</h2>
+    <details class="faq"><summary>How many tons of gravel for 100 sq ft?</summary><p>At 2 inches deep: about 0.86 tons before compaction, so order 1 ton. At 3 inches: about 1.3 tons, order 1.5. At 4 inches: about 1.7 tons, order 2.</p></details>
+    <details class="faq"><summary>How deep should gravel be?</summary><p>Decorative paths: 2 inches over landscape fabric. Driveways: 3–4 inches of compacted base plus a top layer. Drainage trenches are filled to the pipe specification, usually with washed stone.</p></details>
+    <details class="faq"><summary>When do bags stop making sense?</summary><p>A 0.5 cu ft bag covers only 3 sq ft at 2 inches. Past roughly 30 bags (half a ton) a bulk delivery or bulk bag is almost always cheaper — the verdict box compares your prices.</p></details>
+    <details class="faq"><summary>Why add 10% for compaction?</summary><p>Loose gravel packs down when walked on, driven on or tamped, and low spots eat extra material. Ordering the exact loose volume usually leaves you short.</p></details>
+  </div>
+  <nav class="related" aria-label="Related calculators">
+    <a href="#/mulch">Mulch calculator</a><a href="#/topsoil-sand">Topsoil &amp; sand</a><a href="#/concrete">Concrete bags</a><a href="#/list">Shopping list</a>
+  </nav>
+</section>
+
+<!-- ================= TOPSOIL & SAND ================= -->
+<section class="view" id="view-topsoil-sand" data-calc="topsoil-sand">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Topsoil &amp; Sand Calculator</h1>
+    <p>Filling a raised bed, levelling a lawn or bedding pavers? Pick your material and get bags to buy, bulk yards or tons, and the cost.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>Your project</h2>
+      <div class="field full" style="margin-bottom:14px"><label>Material</label>
+        <div class="seg" data-seg="material" role="group" aria-label="Material">
+          <button type="button" data-val="topsoil" class="on" aria-pressed="true">Topsoil</button>
+          <button type="button" data-val="sand" aria-pressed="false">Sand</button>
+        </div>
+      </div>
+      <div class="fields">
+        <div class="field"><label>Length <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="length" data-kind="length" value="8"></div>
+        <div class="field"><label>Width <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="width" data-kind="length" value="4"></div>
+        <div class="field"><label>Fill depth <span class="unit" data-unit="depth">(in)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="depth" data-kind="depth" value="6"><span class="hint" data-depth-hint>Raised beds 6–12 in · paver sand 1 in</span></div>
+        <div class="field"><label>Settling / waste</label>
+          <select data-f="waste"><option value="0">0% — exact</option><option value="5">5%</option><option value="10" selected>10% — recommended</option><option value="15">15%</option></select>
+        </div>
+        <div class="field"><label>Price per bag <span class="unit">(example — edit)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bagPrice" data-us="5" data-uk="6" value="5"></div></div>
+        <div class="field"><label>Bulk price <span class="unit" data-bulk-unit>per cu yd</span> <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bulkPrice" data-us="40" data-uk="65" value="40"></div></div>
+      </div>
+      <details class="adv"><summary>Density, bag size &amp; delivery</summary>
+        <div class="fields">
+          <div class="field"><label>Density <span class="unit" data-density-unit>(tons per cu yd)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="density" value="1.1"><span class="hint">Topsoil ≈1.1 · sand ≈1.35 tons/cu yd. Wet material weighs more.</span></div>
+          <div class="field"><label>Bag size <span class="unit" data-bagsize-unit>(cu ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="bagSize" value="1"><span class="hint" data-bagsize-hint>Check your bag — sizes vary a lot</span></div>
+          <div class="field"><label>Bulk delivery fee <span class="unit">(example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="delivery" data-us="50" data-uk="40" value="50"></div></div>
+        </div>
+      </details>
+    </div>
+    <div class="result-card" aria-live="polite">
+      <div class="r-label">Buy this</div>
+      <div class="r-head" data-r="head">—</div>
+      <p class="r-sub" data-r="sub"></p>
+      <div class="stat-grid" data-r="stats"></div>
+      <div class="verdict" data-r="verdict"></div>
+      <button type="button" class="add-btn" data-add>Add to shopping list</button>
+      <p class="result-note">Soil settles after watering — the waste allowance covers the drop.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Common areas — bags &amp; bulk</h2>
+    <p class="muted">Tap a row to load that area. Figures include 10% settling and follow the material selected above.</p>
+    <div data-table></div>
+  </div>
+  <div class="block">
+    <h2>Worked example</h2>
+    <p>An 8 ft × 4 ft raised bed filled 6 inches deep with topsoil:</p>
+    <div class="formula">8 × 4 × 0.5 ft = 16 cu ft = 0.59 cu yd<br>With 10% settling: 17.6 cu ft → <strong>18 bags</strong> (1 cu ft) or about <strong>0.65 cu yd</strong> bulk<br>Weight: 0.65 × 1.1 ≈ 0.7 tons</div>
+    <p class="muted">In metric: a 2.4 m × 1.2 m bed at 15 cm is about 0.43 m³ — roughly one UK bulk bag of topsoil (about 0.57 m³) with some to spare.</p>
+    <h2 style="margin-top:22px">Formula &amp; sources</h2>
+    <div class="formula">Cubic feet = area (sq ft) × depth (in) ÷ 12 · Cubic yards = cu ft ÷ 27<br>Tons = cu yd × density (topsoil ≈1.1, sand ≈1.35) · Bags = ceil(cu ft × (1 + waste) ÷ bag size)</div>
+    <p>Bag sizes for soil and sand vary more than any other material here — US topsoil bags are often sold by weight (40 lb) rather than volume, so the bag-size field is editable. In the UK, a bulk bag of topsoil is roughly 0.57 m³ and small bags are commonly 25 litres or 25 kg.</p>
+    <ul class="sources">
+      <li>UK bulk bag volumes: <a href="https://www.howmuchtobuy.co.uk/gravel-calculator" target="_blank" rel="noopener">howmuchtobuy.co.uk</a></li>
+      <li>Bulk density planning figures: <a href="https://www.concretecalcus.com/gravel-calculator/" target="_blank" rel="noopener">concretecalcus.com</a></li>
+    </ul>
+    <div class="disclaimer"><strong>Planning estimate only.</strong> Soil density and bag volumes vary by supplier and moisture. Check the bag label and confirm bulk quantities before ordering.</div>
+  </div>
+  <div class="block">
+    <h2>Topsoil &amp; sand questions</h2>
+    <details class="faq"><summary>How much topsoil for a raised bed?</summary><p>Multiply length × width × depth in feet. A 4×8 ft bed filled 12 inches needs 32 cu ft (1.2 cu yd); at 6 inches, half that. Add 10% because soil settles after the first few waterings.</p></details>
+    <details class="faq"><summary>How much sand under pavers?</summary><p>A 1-inch bedding layer is standard over a compacted gravel base. For a 100 sq ft patio that is 8.3 cu ft of sand — about 17 bags of 0.5 cu ft, or a third of a cubic yard bulk.</p></details>
+    <details class="faq"><summary>Topsoil or compost for beds?</summary><p>Topsoil gives structure and volume; compost feeds plants but shrinks fast. Many gardeners fill the bottom two-thirds with topsoil and the top third with compost or a soil-compost mix.</p></details>
+    <details class="faq"><summary>Why does wet soil cost more by the ton?</summary><p>You pay for water weight. A cubic yard of dry topsoil is about 1.1 tons; soaked, it can approach 1.4. If your supplier sells by volume (cubic yard) instead of weight, rain does not change your bill.</p></details>
+  </div>
+  <nav class="related" aria-label="Related calculators">
+    <a href="#/mulch">Mulch calculator</a><a href="#/gravel">Gravel calculator</a><a href="#/concrete">Concrete bags</a><a href="#/list">Shopping list</a>
+  </nav>
+</section>
+
+<!-- ================= CONCRETE ================= -->
+<section class="view" id="view-concrete" data-calc="concrete">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Concrete Bags Calculator</h1>
+    <p>How many bags of concrete for your slab or pad? 60 lb and 80 lb bag counts with 10% waste, plus cubic yards if a ready-mix truck makes more sense.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>Your slab</h2>
+      <div class="fields">
+        <div class="field"><label>Length <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="length" data-kind="length" value="10"></div>
+        <div class="field"><label>Width <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="width" data-kind="length" value="10"></div>
+        <div class="field"><label>Thickness <span class="unit" data-unit="depth">(in)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="depth" data-kind="depth" value="4"><span class="hint" data-depth-hint>Patios &amp; paths 4 in · driveways 5–6 in</span></div>
+        <div class="field"><label>Waste allowance</label>
+          <select data-f="waste"><option value="0">0% — exact</option><option value="5">5%</option><option value="10" selected>10% — recommended</option><option value="15">15%</option></select>
+        </div>
+      </div>
+      <div class="field full" style="margin-top:14px"><label>Bag size you will buy</label>
+        <div class="seg" data-seg="bag" role="group" aria-label="Bag size">
+          <button type="button" data-val="80" class="on" aria-pressed="true" data-bag-label="80">80 lb bags</button>
+          <button type="button" data-val="60" aria-pressed="false" data-bag-label="60">60 lb bags</button>
+        </div>
+      </div>
+      <div class="fields" style="margin-top:14px">
+        <div class="field"><label>Price per bag <span class="unit">(example — edit)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="bagPrice" data-us="7" data-uk="8" value="7"></div></div>
+        <div class="field"><label>Yield per bag <span class="unit" data-yield-unit>(cu ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="yield" value="0.6"><span class="hint">Printed on the bag — 80 lb ≈ 0.60, 60 lb ≈ 0.45 cu ft</span></div>
+      </div>
+    </div>
+    <div class="result-card" aria-live="polite">
+      <div class="r-label">Buy this</div>
+      <div class="r-head" data-r="head">—</div>
+      <p class="r-sub" data-r="sub"></p>
+      <div class="stat-grid" data-r="stats"></div>
+      <div class="verdict" data-r="verdict"></div>
+      <button type="button" class="add-btn" data-add>Add bags to shopping list</button>
+      <p class="result-note">Mixing 60+ bags by hand is a full day's work — see the ready-mix note in the result.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Common slab sizes — bags needed</h2>
+    <p class="muted">Tap a row to load that slab. Figures include 10% waste.</p>
+    <div data-table></div>
+  </div>
+  <div class="block">
+    <h2>Worked example</h2>
+    <p>A 10 ft × 10 ft patio slab, 4 inches thick:</p>
+    <div class="formula">10 × 10 × 4 ÷ 12 = 33.3 cu ft = 1.23 cu yd<br>With 10% waste: 36.7 cu ft = 1.36 cu yd<br>36.7 ÷ 0.60 cu ft per 80 lb bag = 61.1 → <strong>62 bags</strong> (or 82 × 60 lb)</div>
+    <p class="muted">In metric: 3 m × 3 m at 10 cm is 0.9 m³ — about 90 × 25 kg bags with waste, which is why UK slabs this size are usually ready-mix.</p>
+    <h2 style="margin-top:22px">Formula &amp; sources</h2>
+    <div class="formula">Cubic feet = length × width × thickness (in) ÷ 12 · Cubic yards = cu ft ÷ 27<br>Bags = ceil(cu ft × (1 + waste) ÷ yield per bag)</div>
+    <p>Bag yields follow manufacturer data (QUIKRETE): a 40 lb bag yields about 0.30 cu ft, 60 lb about 0.45, and 80 lb about 0.60 — roughly 90, 60 and 45 bags per cubic yard. UK 20–25 kg bags yield only about 0.010–0.012 m³ each; check the bag.</p>
+    <ul class="sources">
+      <li>Bag yields (QUIKRETE data): <a href="https://lotsmath.com/concrete-calculator/" target="_blank" rel="noopener">lotsmath.com</a></li>
+    </ul>
+    <div class="disclaimer"><strong>Planning estimate only.</strong> Uneven subgrade eats concrete fast — measure thickness in several spots. For structural work, follow local code and professional advice.</div>
+  </div>
+  <div class="block">
+    <h2>Concrete questions</h2>
+    <details class="faq"><summary>How many 80 lb bags for a 10×10 slab?</summary><p>At 4 inches thick: 62 bags including 10% waste (56 without). At 6 inches thick it jumps to about 92 bags — well into ready-mix territory.</p></details>
+    <details class="faq"><summary>60 lb or 80 lb bags?</summary><p>80 lb bags are cheaper per cubic foot but heavy to lift all day. 60 lb bags cost a little more per yard and are far kinder on your back — most DIYers mixing by hand prefer them.</p></details>
+    <details class="faq"><summary>When should I order ready-mix instead?</summary><p>Past about 1 cubic yard (45 × 80 lb bags) a truck usually wins on cost and effort, if it can reach the pour. Short-load fees apply under a few yards, so compare the full delivered price.</p></details>
+    <details class="faq"><summary>How thick should a patio slab be?</summary><p>4 inches over a compacted gravel base suits patios and paths. Driveways and anything carrying vehicles need 5–6 inches, often with reinforcement — check local requirements.</p></details>
+  </div>
+  <nav class="related" aria-label="Related calculators">
+    <a href="#/gravel">Gravel calculator</a><a href="#/topsoil-sand">Topsoil &amp; sand</a><a href="#/mulch">Mulch calculator</a><a href="#/list">Shopping list</a>
+  </nav>
+</section>
+
+<!-- ================= PAINT ================= -->
+<section class="view" id="view-paint" data-calc="paint">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Paint Calculator</h1>
+    <p>How much paint for your room? Gallons needed, primer, and the exact cans to buy — with doors and windows deducted and coats counted.</p>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>Your room</h2>
+      <div class="fields">
+        <div class="field"><label>Room length <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="length" data-kind="length" value="12"></div>
+        <div class="field"><label>Room width <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="width" data-kind="length" value="12"></div>
+        <div class="field"><label>Ceiling height <span class="unit" data-unit="length">(ft)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="height" data-kind="length" value="8"></div>
+        <div class="field"><label>Coats of paint</label>
+          <select data-f="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option><option value="3">3 coats</option></select>
+        </div>
+        <div class="field"><label>Doors</label><input type="number" inputmode="numeric" min="0" step="1" data-f="doors" value="1"></div>
+        <div class="field"><label>Windows</label><input type="number" inputmode="numeric" min="0" step="1" data-f="windows" value="2"></div>
+      </div>
+      <div class="field full" style="margin-top:14px"><label>Extras</label>
+        <div class="toggle-row">
+          <button type="button" class="tgl" data-toggle="primer" aria-pressed="true">Include primer (1 coat)</button>
+          <button type="button" class="tgl" data-toggle="ceiling" aria-pressed="false">Paint the ceiling too</button>
+        </div>
+      </div>
+      <div class="fields" style="margin-top:14px">
+        <div class="field"><label>Price per gallon <span class="unit" data-price-unit>(example — edit)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="galPrice" data-us="45" data-uk="12" value="45"></div></div>
+        <div class="field"><label>Primer price <span class="unit" data-price-unit2>per gallon (example)</span></label><div class="inwrap"><span class="prefix" data-currency>$</span><input class="has-prefix" type="number" inputmode="decimal" min="0" step="any" data-f="primerPrice" data-us="30" data-uk="9" value="30"></div></div>
+      </div>
+      <details class="adv"><summary>Coverage rates</summary>
+        <div class="fields">
+          <div class="field"><label>Paint coverage <span class="unit" data-coverage-unit>(sq ft per gallon)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="coverage" data-us="350" data-uk="11" value="350"><span class="hint">Smooth primed walls: 350–400. Textured or bare: less.</span></div>
+          <div class="field"><label>Primer coverage <span class="unit" data-coverage-unit>(sq ft per gallon)</span></label><input type="number" inputmode="decimal" min="0" step="any" data-f="primerCoverage" data-us="250" data-uk="8" value="250"><span class="hint">Primer covers less: about 200–300 sq ft/gal.</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="result-card" aria-live="polite">
+      <div class="r-label">Buy this</div>
+      <div class="r-head" data-r="head">—</div>
+      <p class="r-sub" data-r="sub"></p>
+      <div class="stat-grid" data-r="stats"></div>
+      <div class="verdict" data-r="verdict"></div>
+      <button type="button" class="add-btn" data-add>Add paint to shopping list</button>
+      <p class="result-note">Buy all cans from the same batch for a consistent colour.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Common room sizes — paint needed</h2>
+    <p class="muted">Tap a row to load that room. Two coats, standard ceiling height, one door and two windows deducted.</p>
+    <div data-table></div>
+  </div>
+  <div class="block">
+    <h2>Worked example</h2>
+    <p>A 12 ft × 12 ft room with 8 ft ceilings, 1 door and 2 windows, two coats:</p>
+    <div class="formula">Walls: 2 × (12 + 12) × 8 = 384 sq ft<br>Minus door (21) and windows (2 × 15): 333 sq ft<br>333 × 2 coats ÷ 350 sq ft/gal = 1.9 gal → buy <strong>2 gallons</strong><br>Primer: 333 ÷ 250 = 1.33 gal → <strong>1 gallon + 2 quarts</strong></div>
+    <p class="muted">In metric: a 3.7 m × 3.7 m room needs roughly 7 litres for two coats — a 5 L tin plus a 2.5 L tin.</p>
+    <h2 style="margin-top:22px">Formula &amp; sources</h2>
+    <div class="formula">Wall area = 2 × (length + width) × height − 21×doors − 15×windows<br>Gallons = wall area × coats ÷ coverage</div>
+    <p>Manufacturer coverage on smooth, primed walls runs about 350–400 sq ft per gallon per coat (Sherwin-Williams; Behr quotes 250–400, Benjamin Moore 400–450). Planning at 350 is safe. Primer covers roughly 200–300. UK emulsion typically covers 10–12 m² per litre per coat — check your tin.</p>
+    <ul class="sources">
+      <li>Coverage by brand (manufacturer sheets): <a href="https://www.paintmath.com/paint-coverage-by-brand/" target="_blank" rel="noopener">paintmath.com</a></li>
+    </ul>
+    <div class="disclaimer"><strong>Planning estimate only.</strong> Rough, porous or dark walls drink more paint. Check the coverage printed on your tin and keep leftover paint for touch-ups.</div>
+  </div>
+  <div class="block">
+    <h2>Paint questions</h2>
+    <details class="faq"><summary>How much paint for a 12×12 room?</summary><p>About 2 gallons for two coats on the walls, plus roughly 1⅓ gallons of primer if you are priming. Add about half a gallon if you paint the ceiling too.</p></details>
+    <details class="faq"><summary>Do I really need primer?</summary><p>On bare drywall, patched areas, stains or a big colour change — yes, primer saves you a third coat of finish paint. Repainting a similar colour over sound paint usually skips it.</p></details>
+    <details class="faq"><summary>One coat or two?</summary><p>Two thin coats beat one thick coat for coverage and durability. “One-coat” paints can work over a similar colour, but budget for two and return the unopened can if one does it.</p></details>
+    <details class="faq"><summary>Why buy quarts instead of another gallon?</summary><p>If you need 2.2 gallons, two gallons plus a quart is cheaper than three gallons and leaves less to store. The result above splits your purchase that way; quart prices are estimated at 40% of a gallon.</p></details>
+  </div>
+  <nav class="related" aria-label="Related calculators">
+    <a href="#/mulch">Mulch calculator</a><a href="#/concrete">Concrete bags</a><a href="#/gravel">Gravel calculator</a><a href="#/list">Shopping list</a>
+  </nav>
+</section>
+
+<!-- ================= SHOPPING LIST ================= -->
+<section class="view" id="view-list">
+  <a class="back" href="#/">← All calculators</a>
+  <div class="calc-head">
+    <h1>Your Shopping List</h1>
+    <p>Everything you added from the calculators, in one place. Copy it to your notes or messages, or open the printable view and print from your browser.</p>
+  </div>
+  <div id="listItems"></div>
+  <div id="listSummary"></div>
+  <div class="list-actions" id="listActions">
+    <button type="button" class="btn primary" id="copyBtn">Copy shopping list</button>
+    <button type="button" class="btn" id="printViewBtn">Printable view</button>
+    <button type="button" class="btn danger" id="clearBtn">Clear list</button>
+  </div>
+  <div id="printSheet" aria-label="Printable shopping list"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="fnav" aria-label="Footer">
+      <a href="#/mulch">Mulch calculator</a>
+      <a href="#/gravel">Gravel calculator</a>
+      <a href="#/topsoil-sand">Topsoil &amp; sand calculator</a>
+      <a href="#/concrete">Concrete bags calculator</a>
+      <a href="#/paint">Paint calculator</a>
+      <a href="#/list">Shopping list</a>
+    </nav>
+    <p>Free planning calculators for home and garden projects. Estimates only — densities, bag yields and coverage vary by product, so check labels and confirm with your supplier before ordering. Example prices are editable and are not live quotes.</p>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="stickyBar" hidden>
+  <div class="sb-head"><small>Buy this</small><span id="sbHead">—</span></div>
+  <button type="button" id="sbAdd">Add to list</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Show the right view immediately, before the main script below runs.
+   Content must never sit blank waiting on JavaScript: the home view is
+   already active in the markup, and this corrects it for deep links
+   (e.g. #/mulch) even if the main script is slow or fails. */
+(function(){
+  var v = location.hash.replace(/^#\/?/, "") || "home";
+  var el = document.getElementById("view-" + v) || document.getElementById("view-home");
+  var all = document.querySelectorAll(".view");
+  for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === el);
+})();
+</script>
+<script>
+"use strict";
+/* ============================================================
+   CalculateMyMaterial — pure client-side, no server.
+   Each calculator has one compute function below; together with
+   its <section> above it can be lifted into a Blogger page.
+   ============================================================ */
+var system = "us";               // "us" | "uk"
+var shoppingList = [];           // in-memory for this session
+var segState = { "topsoil-sand": { material: "topsoil" }, concrete: { bag: "80" } };
+var toggleState = { paint: { primer: true, ceiling: false } };
+var lastResult = {};             // calcId -> {head, listItems:[...]}
+
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function num(v){ var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+function fmt(n, d){
+  if (!isFinite(n)) return "0";
+  d = (d === undefined) ? (Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 10 ? 1 : 2) : d;
+  return n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: d });
+}
+function money(n){ return (system === "us" ? "$" : "£") + fmt(n, 2); }
+function ceilTo(n, step){ return Math.ceil(n / step - 1e-9) * step; }
+function plural(n, word){ return n === 1 ? word : word + "s"; }
+
+function fields(calcId){
+  var sec = $("#view-" + calcId), out = {};
+  $$("[data-f]", sec).forEach(function(el){ out[el.getAttribute("data-f")] = num(el.value); });
+  return out;
+}
+function render(calcId, r){
+  var sec = $("#view-" + calcId);
+  $("[data-r=head]", sec).textContent = r.head;
+  $("[data-r=sub]", sec).textContent = r.sub || "";
+  $("[data-r=stats]", sec).innerHTML = r.stats.map(function(s){
+    return '<div class="stat"><div class="k">' + s[0] + '</div><div class="v">' + s[1] + "</div></div>";
+  }).join("");
+  var v = $("[data-r=verdict]", sec);
+  v.innerHTML = r.verdict || "";
+  v.style.display = r.verdict ? "" : "none";
+  $("[data-add]", sec).textContent = r.addLabel || "Add to shopping list";
+  lastResult[calcId] = r;
+  if (currentView() === calcId) $("#sbHead").textContent = r.head;
+}
+
+/* ---------- shared bulk-material maths (mulch / gravel / soil) ----------
+   US: length/width ft, depth in.  UK: length/width m, depth cm.        */
+function bulkVolume(f){
+  var area = f.length * f.width;
+  if (system === "us"){
+    var cuft = area * f.depth / 12;
+    return { area: area, cuft: cuft, cuyd: cuft / 27, m3: cuft * 0.0283168 };
+  }
+  var m3 = area * (f.depth / 100);
+  return { area: area, m3: m3, cuft: m3 / 0.0283168, cuyd: m3 / 0.764555 };
+}
+function areaLabel(a){ return system === "us" ? fmt(a, 0) + " sq ft" : fmt(a, 1) + " m²"; }
+function volLabel(v){
+  return system === "us"
+    ? fmt(v.cuft, 1) + " cu ft · " + fmt(v.cuyd, 2) + " cu yd"
+    : fmt(v.m3, 2) + " m³ · " + fmt(v.m3 * 1000, 0) + " litres";
+}
+function dimsLabel(f){
+  return system === "us"
+    ? fmt(f.length) + " × " + fmt(f.width) + " ft at " + fmt(f.depth) + " in deep"
+    : fmt(f.length) + " × " + fmt(f.width) + " m at " + fmt(f.depth) + " cm deep";
+}
+
+/* ================= MULCH ================= */
+function computeMulch(){
+  var f = fields("mulch"), v = bulkVolume(f), waste = 1 + f.waste / 100;
+  var bagVol = f.bagSize || (system === "us" ? 2 : 50);            // cu ft (US) or litres (UK)
+  var need = system === "us" ? v.cuft * waste : v.m3 * 1000 * waste;
+  var bags = Math.ceil(need / bagVol - 1e-9);
+  var bulkQty = system === "us" ? ceilTo(v.cuyd * waste, 0.5) : ceilTo(v.m3 * waste, 0.25);
+  var bulkUnit = system === "us" ? "cu yd" : "m³";
+  var bagCost = bags * f.bagPrice;
+  var bulkCost = bulkQty * f.bulkPrice + f.delivery;
+  var bagName = system === "us" ? fmt(bagVol) + " cu ft" : fmt(bagVol, 0) + " L";
+  var cheaper = bagCost <= bulkCost ? "bags" : "bulk";
+  render("mulch", {
+    head: bags + " " + plural(bags, "bag") + " of mulch",
+    sub: bagName + " bags for " + dimsLabel(f) + ", including " + f.waste + "% waste.",
+    stats: [
+      ["Area", areaLabel(v.area)],
+      ["Volume needed", volLabel({ cuft: v.cuft * waste, cuyd: v.cuyd * waste, m3: v.m3 * waste })],
+      ["Bag cost", money(bagCost)],
+      ["Bulk option", fmt(bulkQty) + " " + bulkUnit + " · " + money(bulkCost)]
+    ],
+    verdict: cheaper === "bags"
+      ? "<strong>Bags win here:</strong> " + money(bagCost) + " vs " + money(bulkCost) + " for " + fmt(bulkQty) + " " + bulkUnit + " bulk including delivery. Bulk usually takes over past about " + (system === "us" ? "2 cu yd" : "1.5 m³") + "."
+      : "<strong>Bulk wins here:</strong> " + fmt(bulkQty) + " " + bulkUnit + " delivered for " + money(bulkCost) + " vs " + money(bagCost) + " in bags — a saving of " + money(bagCost - bulkCost) + ".",
+    addLabel: "Add " + bags + " bags to shopping list",
+    listItems: [{ calc: "Mulch", title: bags + " × mulch bags (" + bagName + ")",
+      detail: dimsLabel(f) + " · " + f.waste + "% waste · " + money(f.bagPrice) + "/bag",
+      cost: bagCost, currency: system }]
+  });
+  buildTable("mulch");
+}
+
+/* ================= GRAVEL ================= */
+function computeGravel(){
+  var f = fields("gravel"), v = bulkVolume(f), waste = 1 + f.waste / 100;
+  var density = f.density || (system === "us" ? 1.4 : 1.6);
+  var tonsExact = system === "us" ? v.cuyd * waste * density : v.m3 * waste * density;
+  var tonsOrder = ceilTo(tonsExact, 0.5);
+  var bagVol = f.bagSize || (system === "us" ? 0.5 : 25);
+  var bags, bagName, bulkBags = null;
+  if (system === "us"){
+    bags = Math.ceil(v.cuft * waste / bagVol - 1e-9);
+    bagName = fmt(bagVol) + " cu ft";
+  } else {
+    bags = Math.ceil(tonsExact * 1000 / bagVol - 1e-9);           // 25 kg bags
+    bagName = fmt(bagVol, 0) + " kg";
+    bulkBags = Math.ceil(tonsExact * 1000 / 850 - 1e-9);           // 850 kg bulk bags
+  }
+  var bagCost = bags * f.bagPrice;
+  var bulkCost = tonsOrder * f.bulkPrice + f.delivery;
+  var tonWord = system === "us" ? "tons" : "tonnes";
+  render("gravel", {
+    head: "Order " + fmt(tonsOrder) + " " + tonWord + " of gravel",
+    sub: "Or " + bags + " × " + bagName + " bags, for " + dimsLabel(f) + " including " + f.waste + "% compaction.",
+    stats: [
+      ["Area", areaLabel(v.area)],
+      ["Volume needed", volLabel({ cuft: v.cuft * waste, cuyd: v.cuyd * waste, m3: v.m3 * waste })],
+      ["Exact weight", fmt(tonsExact, 2) + " " + tonWord],
+      ["Bags instead", bags + " × " + bagName + " · " + money(bagCost)]
+    ].concat(bulkBags ? [["Bulk bags (850 kg)", bulkBags + " " + plural(bulkBags, "bag")]] : []),
+    verdict: bagCost <= bulkCost
+      ? "<strong>Bags are fine at this size:</strong> " + money(bagCost) + " vs " + money(bulkCost) + " bulk delivered. Past about half a " + (system === "us" ? "ton" : "tonne") + ", bulk pulls ahead."
+      : "<strong>Go bulk:</strong> " + fmt(tonsOrder) + " " + tonWord + " delivered for " + money(bulkCost) + " vs " + money(bagCost) + " in bags — saving " + money(bagCost - bulkCost) + ".",
+    addLabel: "Add gravel to shopping list",
+    listItems: [{ calc: "Gravel", title: fmt(tonsOrder) + " " + tonWord + " gravel (bulk) — or " + bags + " × " + bagName + " bags",
+      detail: dimsLabel(f) + " · " + f.waste + "% compaction · bulk " + money(bulkCost) + " delivered / bags " + money(bagCost),
+      cost: Math.min(bagCost, bulkCost), currency: system }]
+  });
+  buildTable("gravel");
+}
+
+/* ================= TOPSOIL & SAND ================= */
+var soilDefaults = {
+  us: { topsoil: { density: 1.1, bagSize: 1,   bagPrice: 5, bulkPrice: 40 },
+        sand:    { density: 1.35, bagSize: 0.5, bagPrice: 6, bulkPrice: 45 } },
+  uk: { topsoil: { density: 1.2, bagSize: 25,  bagPrice: 6, bulkPrice: 65 },
+        sand:    { density: 1.6, bagSize: 25,  bagPrice: 5, bulkPrice: 55 } }
+};
+function applySoilDefaults(){
+  var d = soilDefaults[system][segState["topsoil-sand"].material];
+  var sec = $("#view-topsoil-sand");
+  ["density", "bagSize", "bagPrice", "bulkPrice"].forEach(function(k){
+    $("[data-f=" + k + "]", sec).value = d[k];
+  });
+}
+function computeSoil(){
+  var f = fields("topsoil-sand"), v = bulkVolume(f), waste = 1 + f.waste / 100;
+  var mat = segState["topsoil-sand"].material;
+  var matName = mat === "topsoil" ? "topsoil" : "sand";
+  var density = f.density || soilDefaults[system][mat].density;
+  var bagVol = f.bagSize || soilDefaults[system][mat].bagSize;
+  var bags, bagName, bulkQty, bulkUnit, tons;
+  if (system === "us"){
+    bags = Math.ceil(v.cuft * waste / bagVol - 1e-9);
+    bagName = fmt(bagVol) + " cu ft";
+    bulkQty = ceilTo(v.cuyd * waste, 0.25); bulkUnit = "cu yd";
+    tons = v.cuyd * waste * density;
+  } else if (mat === "topsoil"){
+    bags = Math.ceil(v.m3 * 1000 * waste / bagVol - 1e-9);        // litre bags
+    bagName = fmt(bagVol, 0) + " L";
+    bulkQty = Math.ceil(v.m3 * waste / 0.57 - 1e-9); bulkUnit = "bulk bags (≈0.57 m³)";
+    tons = v.m3 * waste * density;
+  } else {
+    tons = v.m3 * waste * density;
+    bags = Math.ceil(tons * 1000 / bagVol - 1e-9);                // 25 kg bags
+    bagName = fmt(bagVol, 0) + " kg";
+    bulkQty = Math.ceil(tons * 1000 / 850 - 1e-9); bulkUnit = "bulk bags (850 kg)";
+  }
+  var bagCost = bags * f.bagPrice;
+  var bulkCost = (system === "us" ? bulkQty * f.bulkPrice : bulkQty * f.bulkPrice) + f.delivery;
+  var tonWord = system === "us" ? "tons" : "tonnes";
+  render("topsoil-sand", {
+    head: bags + " " + plural(bags, "bag") + " of " + matName,
+    sub: bagName + " bags for " + dimsLabel(f) + ", including " + f.waste + "% settling. Bulk: " + fmt(bulkQty) + " " + bulkUnit + ".",
+    stats: [
+      ["Area", areaLabel(v.area)],
+      ["Volume needed", volLabel({ cuft: v.cuft * waste, cuyd: v.cuyd * waste, m3: v.m3 * waste })],
+      ["Weight", fmt(tons, 2) + " " + tonWord],
+      ["Bag cost", money(bagCost)]
+    ],
+    verdict: bagCost <= bulkCost
+      ? "<strong>Bags win here:</strong> " + money(bagCost) + " vs " + money(bulkCost) + " for bulk including delivery."
+      : "<strong>Bulk wins here:</strong> " + fmt(bulkQty) + " " + bulkUnit + " for " + money(bulkCost) + " delivered vs " + money(bagCost) + " in bags — saving " + money(bagCost - bulkCost) + ".",
+    addLabel: "Add " + matName + " to shopping list",
+    listItems: [{ calc: mat === "topsoil" ? "Topsoil" : "Sand",
+      title: bags + " × " + matName + " bags (" + bagName + ") — or " + fmt(bulkQty) + " " + bulkUnit + " bulk",
+      detail: dimsLabel(f) + " · " + f.waste + "% settling · bags " + money(bagCost) + " / bulk " + money(bulkCost) + " delivered",
+      cost: Math.min(bagCost, bulkCost), currency: system }]
+  });
+  buildTable("topsoil-sand");
+}
+
+/* ================= CONCRETE ================= */
+var concreteYield = { us: { "80": 0.60, "60": 0.45 }, uk: { "80": 0.011, "60": 0.009 } };
+function applyConcreteDefaults(){
+  var sec = $("#view-concrete");
+  $("[data-f=yield]", sec).value = concreteYield[system][segState.concrete.bag];
+  $$("[data-bag-label]", sec).forEach(function(b){
+    var big = b.getAttribute("data-bag-label") === "80";
+    b.textContent = system === "us" ? (big ? "80 lb bags" : "60 lb bags") : (big ? "25 kg bags" : "20 kg bags");
+  });
+  $("[data-yield-unit]", sec).textContent = system === "us" ? "(cu ft)" : "(m³)";
+}
+function computeConcrete(){
+  var f = fields("concrete"), v = bulkVolume(f), waste = 1 + f.waste / 100;
+  var bagKey = segState.concrete.bag;
+  var y = f.yield || concreteYield[system][bagKey];
+  var volNeed = system === "us" ? v.cuft * waste : v.m3 * waste;
+  var bags = Math.ceil(volNeed / y - 1e-9);
+  var otherKey = bagKey === "80" ? "60" : "80";
+  var otherBags = Math.ceil(volNeed / concreteYield[system][otherKey] - 1e-9);
+  var bagName = system === "us" ? (bagKey === "80" ? "80 lb" : "60 lb") : (bagKey === "80" ? "25 kg" : "20 kg");
+  var otherName = system === "us" ? (otherKey === "80" ? "80 lb" : "60 lb") : (otherKey === "80" ? "25 kg" : "20 kg");
+  var cost = bags * f.bagPrice;
+  var big = system === "us" ? v.cuyd * waste >= 1 : v.m3 * waste >= 0.75;
+  render("concrete", {
+    head: bags + " × " + bagName + " bags",
+    sub: "For a " + dimsLabel(f).replace("deep", "thick") + " slab, including " + f.waste + "% waste. That is " + otherBags + " bags if you switch to " + otherName + ".",
+    stats: [
+      ["Slab area", areaLabel(v.area)],
+      ["Concrete needed", system === "us" ? fmt(v.cuft * waste, 1) + " cu ft · " + fmt(v.cuyd * waste, 2) + " cu yd" : fmt(v.m3 * waste, 2) + " m³"],
+      ["Bag cost", money(cost)],
+      ["Ready-mix volume", system === "us" ? fmt(v.cuyd * waste, 2) + " cu yd" : fmt(v.m3 * waste, 2) + " m³"]
+    ],
+    verdict: big
+      ? "<strong>Consider ready-mix:</strong> at " + (system === "us" ? fmt(v.cuyd * waste, 2) + " cu yd" : fmt(v.m3 * waste, 2) + " m³") + " a truck is usually cheaper than " + bags + " bags and saves hours of mixing — if it can reach the pour. Compare the delivered price, including any short-load fee, against " + money(cost) + " in bags."
+      : "<strong>Bags make sense here:</strong> " + bags + " bags is a manageable mix. Order the waste allowance — running short mid-pour is far worse than returning an unopened bag.",
+    addLabel: "Add " + bags + " bags to shopping list",
+    listItems: [{ calc: "Concrete", title: bags + " × concrete bags (" + bagName + ")",
+      detail: dimsLabel(f).replace("deep", "thick") + " slab · " + f.waste + "% waste · " + money(f.bagPrice) + "/bag",
+      cost: cost, currency: system }]
+  });
+  buildTable("concrete");
+}
+
+/* ================= PAINT ================= */
+function cansUS(gallons){
+  var quarts = Math.ceil(gallons * 4 - 1e-9);
+  return { gal: Math.floor(quarts / 4), qt: quarts % 4 };
+}
+function cansLabelUS(c){
+  var parts = [];
+  if (c.gal) parts.push(c.gal + " " + plural(c.gal, "gallon"));
+  if (c.qt) parts.push(c.qt + " " + plural(c.qt, "quart"));
+  return parts.length ? parts.join(" + ") : "0";
+}
+function tinsUK(litres){
+  var five = Math.floor(litres / 5), rem = litres - five * 5, two5 = 0, one = 0;
+  if (rem > 2.5){ five += 1; rem = 0; }
+  else if (rem > 1){ two5 = 1; rem = 0; }
+  else if (rem > 0){ one = 1; rem = 0; }
+  var parts = [];
+  if (five) parts.push(five + " × 5 L");
+  if (two5) parts.push("1 × 2.5 L");
+  if (one) parts.push("1 × 1 L");
+  return { label: parts.length ? parts.join(" + ") + " tins" : "0", bought: five * 5 + two5 * 2.5 + one };
+}
+function computePaint(){
+  var f = fields("paint");
+  var usePrimer = toggleState.paint.primer, useCeiling = toggleState.paint.ceiling;
+  var coats = f.coats || 2;
+  var wall, doorArea, winArea;
+  if (system === "us"){
+    wall = 2 * (f.length + f.width) * f.height;
+    doorArea = 21; winArea = 15;
+  } else {
+    wall = 2 * (f.length + f.width) * f.height;
+    doorArea = 1.9; winArea = 1.4;
+  }
+  var net = Math.max(0, wall - doorArea * f.doors - winArea * f.windows);
+  if (useCeiling) net += f.length * f.width;
+  var coverage = f.coverage || (system === "us" ? 350 : 11);
+  var primerCoverage = f.primerCoverage || (system === "us" ? 250 : 8);
+  var paintQty = net * coats / coverage;
+  var primerQty = usePrimer ? net / primerCoverage : 0;
+  var head, sub, paintCost, primerCost, listItems, boughtLabel;
+  if (system === "us"){
+    var pc = cansUS(paintQty), prc = cansUS(primerQty);
+    head = cansLabelUS(pc) + " of paint";
+    boughtLabel = cansLabelUS(pc);
+    paintCost = pc.gal * f.galPrice + pc.qt * f.galPrice * 0.4;
+    primerCost = prc.gal * f.primerPrice + prc.qt * f.primerPrice * 0.4;
+    sub = fmt(paintQty, 2) + " gallons exact for " + coats + " " + plural(coats, "coat") + " on " + fmt(net, 0) + " sq ft" +
+      (usePrimer ? ", plus " + cansLabelUS(prc) + " of primer." : ".");
+    listItems = [{ calc: "Paint", title: cansLabelUS(pc) + " paint",
+      detail: fmt(f.length) + " × " + fmt(f.width) + " ft room · " + coats + " coats · " + fmt(net, 0) + " sq ft",
+      cost: paintCost, currency: system }];
+    if (usePrimer) listItems.push({ calc: "Paint", title: cansLabelUS(prc) + " primer",
+      detail: "1 coat on " + fmt(net, 0) + " sq ft", cost: primerCost, currency: system });
+  } else {
+    var pt = tinsUK(paintQty), prt = tinsUK(primerQty);
+    head = pt.label + " of paint";
+    boughtLabel = pt.label;
+    paintCost = pt.bought * f.galPrice;      // price per litre in UK mode
+    primerCost = prt.bought * f.primerPrice;
+    sub = fmt(paintQty, 1) + " litres exact for " + coats + " " + plural(coats, "coat") + " on " + fmt(net, 1) + " m²" +
+      (usePrimer ? ", plus " + prt.label + " of primer." : ".");
+    listItems = [{ calc: "Paint", title: pt.label + " paint",
+      detail: fmt(f.length) + " × " + fmt(f.width) + " m room · " + coats + " coats · " + fmt(net, 1) + " m²",
+      cost: paintCost, currency: system }];
+    if (usePrimer) listItems.push({ calc: "Paint", title: prt.label + " primer",
+      detail: "1 coat on " + fmt(net, 1) + " m²", cost: primerCost, currency: system });
+  }
+  render("paint", {
+    head: head,
+    sub: sub,
+    stats: [
+      ["Paintable area", system === "us" ? fmt(net, 0) + " sq ft" : fmt(net, 1) + " m²"],
+      ["Paint exact", system === "us" ? fmt(paintQty, 2) + " gal" : fmt(paintQty, 1) + " L"],
+      ["Primer exact", usePrimer ? (system === "us" ? fmt(primerQty, 2) + " gal" : fmt(primerQty, 1) + " L") : "skipped"],
+      ["Estimated cost", money(paintCost + primerCost)]
+    ],
+    verdict: "<strong>Buying " + boughtLabel + "</strong> leaves a little for touch-ups. " +
+      (system === "us" ? "Quart prices are estimated at 40% of a gallon — check your store." : "Cost uses your price per litre; tins are rounded up to 5 L / 2.5 L / 1 L sizes."),
+    addLabel: "Add paint to shopping list",
+    listItems: listItems
+  });
+  buildTable("paint");
+}
+
+var computers = { mulch: computeMulch, gravel: computeGravel, "topsoil-sand": computeSoil, concrete: computeConcrete, paint: computePaint };
+function computeAll(){ Object.keys(computers).forEach(function(k){ computers[k](); }); }
+
+/* ================= COMMON-SIZE TABLES ================= */
+function tableHTML(headers, rows){
+  return '<table class="qty"><thead><tr>' + headers.map(function(h){ return "<th>" + h + "</th>"; }).join("") +
+    "</tr></thead><tbody>" + rows.map(function(r){
+      return '<tr data-apply=\'' + JSON.stringify(r.apply) + '\'><td>' + r.cells[0] + "</td>" +
+        r.cells.slice(1).map(function(c, i){ return '<td class="' + (i === r.buyCol ? "buy" : "") + '">' + c + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table>" +
+    '<p class="table-note">Tap any row to load it into the calculator above.</p>';
+}
+function buildTable(calcId){
+  var host = $("[data-table]", $("#view-" + calcId));
+  if (!host) return;
+  var us = system === "us", rows = [], headers;
+  if (calcId === "mulch"){
+    var f = fields("mulch"), bagVol = f.bagSize || (us ? 2 : 50);
+    var sizes = us ? [[10,5],[10,10],[20,5],[20,10],[30,10],[50,10]] : [[3,1.5],[3,3],[6,1.5],[6,3],[9,3],[15,3]];
+    var depths = us ? [2,3,4] : [5,7.5,10];
+    headers = ["Bed size", "Area"].concat(depths.map(function(d){ return d + (us ? " in" : " cm") + " deep"; }));
+    rows = sizes.map(function(s){
+      var area = s[0] * s[1];
+      var cells = [s[0] + " × " + s[1] + (us ? " ft" : " m"), areaLabel(area)].concat(depths.map(function(d){
+        var need = us ? area * d / 12 * 1.1 : area * d / 100 * 1000 * 1.1;
+        return Math.ceil(need / bagVol - 1e-9) + " bags";
+      }));
+      return { cells: cells, buyCol: 1, apply: { length: s[0], width: s[1], depth: depths[1] } };
+    });
+  } else if (calcId === "gravel"){
+    var gf = fields("gravel"), density = gf.density || (us ? 1.4 : 1.6);
+    var gsizes = us ? [[10,3],[20,4],[10,10],[20,10],[12,20],[20,20]] : [[3,1],[6,1.2],[3,3],[6,3],[3.6,6],[6,6]];
+    var gdepths = us ? [2,3,4] : [5,7.5,10];
+    headers = ["Area size", "Area"].concat(gdepths.map(function(d){ return d + (us ? " in" : " cm") + " deep"; }));
+    rows = gsizes.map(function(s){
+      var area = s[0] * s[1];
+      var cells = [s[0] + " × " + s[1] + (us ? " ft" : " m"), areaLabel(area)].concat(gdepths.map(function(d){
+        var tons = us ? area * d / 324 * 1.1 * density : area * d / 100 * 1.1 * density;
+        return fmt(ceilTo(tons, 0.5)) + (us ? " tons" : " t");
+      }));
+      return { cells: cells, buyCol: 1, apply: { length: s[0], width: s[1], depth: gdepths[1] } };
+    });
+  } else if (calcId === "topsoil-sand"){
+    var sf = fields("topsoil-sand"), mat = segState["topsoil-sand"].material;
+    var sbag = sf.bagSize || soilDefaults[system][mat].bagSize;
+    var ssizes = us ? [[4,4],[8,4],[10,10],[20,10],[20,20]] : [[1.2,1.2],[2.4,1.2],[3,3],[6,3],[6,6]];
+    var sdepths = us ? [2,6,12] : [5,15,30];
+    headers = ["Area size", "Area"].concat(sdepths.map(function(d){ return d + (us ? " in" : " cm") + " deep"; }));
+    rows = ssizes.map(function(s){
+      var area = s[0] * s[1];
+      var cells = [s[0] + " × " + s[1] + (us ? " ft" : " m"), areaLabel(area)].concat(sdepths.map(function(d){
+        var bags;
+        if (us) bags = Math.ceil(area * d / 12 * 1.1 / sbag - 1e-9);
+        else if (mat === "topsoil") bags = Math.ceil(area * d / 100 * 1000 * 1.1 / sbag - 1e-9);
+        else bags = Math.ceil(area * d / 100 * 1.1 * (sf.density || 1.6) * 1000 / sbag - 1e-9);
+        return bags + " bags";
+      }));
+      return { cells: cells, buyCol: 1, apply: { length: s[0], width: s[1], depth: sdepths[1] } };
+    });
+  } else if (calcId === "concrete"){
+    var slabs = us ? [[4,4],[6,6],[8,8],[10,10],[12,12],[10,20]] : [[1.2,1.2],[1.8,1.8],[2.4,2.4],[3,3],[3.6,3.6],[3,6]];
+    var thick = us ? 4 : 10;
+    headers = ["Slab (" + thick + (us ? " in" : " cm") + " thick)", "Area", us ? "Cubic yards" : "Volume", us ? "80 lb bags" : "25 kg bags", us ? "60 lb bags" : "20 kg bags"];
+    rows = slabs.map(function(s){
+      var area = s[0] * s[1], vol, big, small;
+      if (us){
+        vol = area * thick / 12 * 1.1;
+        big = Math.ceil(vol / 0.60 - 1e-9); small = Math.ceil(vol / 0.45 - 1e-9);
+      } else {
+        vol = area * thick / 100 * 1.1;
+        big = Math.ceil(vol / 0.011 - 1e-9); small = Math.ceil(vol / 0.009 - 1e-9);
+      }
+      return { cells: [s[0] + " × " + s[1] + (us ? " ft" : " m"), areaLabel(area),
+          us ? fmt(vol / 27, 2) + " yd³" : fmt(vol, 2) + " m³", big + " bags", small + " bags"],
+        buyCol: 2, apply: { length: s[0], width: s[1], depth: thick } };
+    });
+  } else if (calcId === "paint"){
+    var rooms = us ? [[10,10],[12,12],[12,15],[15,15],[20,15]] : [[3,3],[3.7,3.7],[3.7,4.6],[4.6,4.6],[6,4.6]];
+    var h = us ? 8 : 2.4, cov = fields("paint").coverage || (us ? 350 : 11);
+    headers = ["Room", "Wall area", "1 coat", "2 coats"];
+    rows = rooms.map(function(s){
+      var net = 2 * (s[0] + s[1]) * h - (us ? 21 + 30 : 1.9 + 2.8);
+      var one = net / cov, two = net * 2 / cov;
+      var lab = function(q){ return us ? cansLabelUS(cansUS(q)) : tinsUK(q).label.replace(" tins", ""); };
+      return { cells: [s[0] + " × " + s[1] + (us ? " ft" : " m"),
+          us ? fmt(net, 0) + " sq ft" : fmt(net, 1) + " m²", lab(one), lab(two)],
+        buyCol: 2, apply: { length: s[0], width: s[1], height: h } };
+    });
+  }
+  host.innerHTML = tableHTML(headers, rows);
+  $$("tr[data-apply]", host).forEach(function(tr){
+    tr.addEventListener("click", function(){
+      var vals = JSON.parse(tr.getAttribute("data-apply"));
+      var sec = $("#view-" + calcId);
+      Object.keys(vals).forEach(function(k){
+        var el = $("[data-f=" + k + "]", sec);
+        if (el) el.value = vals[k];
+      });
+      computers[calcId]();
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      toast("Loaded into the calculator");
+    });
+  });
+}
+
+/* ================= SHOPPING LIST ================= */
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function addToList(calcId){
+  var r = lastResult[calcId];
+  if (!r || !r.listItems) return;
+  r.listItems.forEach(function(item){ shoppingList.push(item); });
+  renderList();
+  toast("Added to your shopping list (" + shoppingList.length + " " + plural(shoppingList.length, "item") + ")");
+}
+function listTotals(){
+  var totals = {};
+  shoppingList.forEach(function(i){ totals[i.currency] = (totals[i.currency] || 0) + i.cost; });
+  return totals;
+}
+function moneyFor(n, cur){ return (cur === "us" ? "$" : "£") + fmt(n, 2); }
+function renderList(){
+  $("#listCount").textContent = shoppingList.length;
+  var host = $("#listItems"), summary = $("#listSummary");
+  if (!shoppingList.length){
+    host.innerHTML = '<div class="empty"><h3>Your list is empty</h3><p>Run a calculator and tap “Add to shopping list” — bags, cans and costs will collect here.</p><p style="margin-top:14px"><a class="btn primary" href="#/mulch" style="text-decoration:none;display:inline-block">Start with mulch</a></p></div>';
+    summary.innerHTML = "";
+    $("#listActions").style.display = "none";
+    $("#printSheet").innerHTML = "";
+    return;
+  }
+  $("#listActions").style.display = "";
+  host.innerHTML = shoppingList.map(function(item, i){
+    return '<div class="list-item"><div class="li-main"><h3>' + item.title + "</h3><p>" + item.calc + " · " + item.detail +
+      '</p></div><div class="li-cost">' + moneyFor(item.cost, item.currency) +
+      '</div><button type="button" class="rm-btn" data-remove="' + i + '" aria-label="Remove item">×</button></div>';
+  }).join("");
+  $$("[data-remove]", host).forEach(function(b){
+    b.addEventListener("click", function(){
+      shoppingList.splice(parseInt(b.getAttribute("data-remove"), 10), 1);
+      renderList();
+    });
+  });
+  var totals = listTotals();
+  summary.innerHTML = Object.keys(totals).map(function(cur){
+    return '<div class="total-row" style="margin-bottom:10px"><span>Estimated total' +
+      (Object.keys(totals).length > 1 ? " (" + (cur === "us" ? "US $" : "UK £") + ")" : "") +
+      '</span><span class="mono">' + moneyFor(totals[cur], cur) + "</span></div>";
+  }).join("");
+  /* printable sheet */
+  var today = new Date().toLocaleDateString(system === "us" ? "en-US" : "en-GB",
+    { year: "numeric", month: "long", day: "numeric" });
+  $("#printSheet").innerHTML = "<h2>Shopping list — home &amp; garden materials</h2><p>" + today + "</p>" +
+    "<table><thead><tr><th>Item</th><th>Details</th><th>Est. cost</th></tr></thead><tbody>" +
+    shoppingList.map(function(item){
+      return "<tr><td><strong>" + item.title + "</strong></td><td>" + item.detail + "</td><td>" +
+        moneyFor(item.cost, item.currency) + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    Object.keys(totals).map(function(cur){
+      return '<p class="ps-total">Estimated total: ' + moneyFor(totals[cur], cur) + "</p>";
+    }).join("") +
+    '<p class="ps-note">Planning estimates from CalculateMyMaterial. Check bag labels and confirm quantities with your supplier. Keep receipts for unopened returns.</p>';
+}
+function listAsText(){
+  var lines = ["Shopping list — home & garden materials", ""];
+  shoppingList.forEach(function(item, i){
+    lines.push((i + 1) + ". " + item.title + " — " + moneyFor(item.cost, item.currency));
+    lines.push("   " + item.detail);
+  });
+  var totals = listTotals();
+  lines.push("");
+  Object.keys(totals).forEach(function(cur){
+    lines.push("Estimated total: " + moneyFor(totals[cur], cur));
+  });
+  lines.push("", "Planning estimates — check bag labels before ordering.");
+  return lines.join("\n");
+}
+$("#copyBtn").addEventListener("click", function(){
+  var text = listAsText();
+  function done(){ toast("Shopping list copied"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+$("#printViewBtn").addEventListener("click", function(){
+  document.body.classList.toggle("printable");
+  if (document.body.classList.contains("printable")){
+    $("#printSheet").scrollIntoView({ behavior: "smooth" });
+    toast("Printable view — use your browser's Print command");
+  }
+});
+$("#clearBtn").addEventListener("click", function(){
+  shoppingList = [];
+  document.body.classList.remove("printable");
+  renderList();
+  toast("Shopping list cleared");
+});
+$("#listBtn").addEventListener("click", function(){ location.hash = "#/list"; });
+
+/* ================= UNIT TOGGLE (US ft/in $ <-> UK m/cm £) ================= */
+function setSystem(next){
+  if (next === system) return;
+  var toUk = next === "uk";
+  $$("input[data-kind]").forEach(function(el){
+    var v = parseFloat(el.value);
+    if (!isFinite(v)) return;
+    if (el.getAttribute("data-kind") === "length") el.value = Math.round((toUk ? v * 0.3048 : v / 0.3048) * 1000) / 1000;
+    if (el.getAttribute("data-kind") === "depth")  el.value = Math.round((toUk ? v * 2.54 : v / 2.54) * 10) / 10;
+  });
+  system = next;
+  $("#unitUs").classList.toggle("on", !toUk);
+  $("#unitUk").classList.toggle("on", toUk);
+  $("#unitUs").setAttribute("aria-pressed", String(!toUk));
+  $("#unitUk").setAttribute("aria-pressed", String(toUk));
+  $$("[data-unit=length]").forEach(function(el){ el.textContent = toUk ? "(m)" : "(ft)"; });
+  $$("[data-unit=depth]").forEach(function(el){ el.textContent = toUk ? "(cm)" : "(in)"; });
+  $$("[data-currency]").forEach(function(el){ el.textContent = toUk ? "£" : "$"; });
+  $$("input[data-us]").forEach(function(el){ el.value = toUk ? el.getAttribute("data-uk") : el.getAttribute("data-us"); });
+  /* labels that change meaning */
+  $$("[data-bulk-unit]").forEach(function(el){
+    var sec = el.closest("section").getAttribute("data-calc");
+    el.textContent = sec === "gravel" ? (toUk ? "per tonne" : "per ton")
+      : sec === "topsoil-sand" && toUk ? "per bulk bag" : (toUk ? "per m³" : "per cu yd");
+  });
+  $$("[data-bagsize-unit]").forEach(function(el){
+    var sec = el.closest("section").getAttribute("data-calc");
+    el.textContent = !toUk ? "(cu ft)" : sec === "gravel" ? "(kg)" : "(litres)";
+  });
+  $$("[data-density-unit]").forEach(function(el){ el.textContent = toUk ? "(tonnes per m³)" : "(tons per cu yd)"; });
+  $$("[data-coverage-unit]").forEach(function(el){ el.textContent = toUk ? "(m² per litre)" : "(sq ft per gallon)"; });
+  var paint = $("#view-paint");
+  $("[data-price-unit]", paint).textContent = toUk ? "per litre (example — edit)" : "(example — edit)";
+  $("[data-price-unit2]", paint).textContent = toUk ? "per litre (example)" : "per gallon (example)";
+  paint.querySelector('label[for]') || null;
+  $$("#view-paint .field label").forEach(function(l){
+    if (l.textContent.indexOf("Price per gallon") === 0) l.firstChild.textContent = toUk ? "Paint price " : "Price per gallon ";
+  });
+  applySoilDefaults();
+  applyConcreteDefaults();
+  computeAll();
+  toast(toUk ? "UK units: metres, cm, £" : "US units: feet, inches, $");
+}
+$("#unitUs").addEventListener("click", function(){ setSystem("us"); });
+$("#unitUk").addEventListener("click", function(){ setSystem("uk"); });
+
+/* ================= ROUTING ================= */
+var calcIds = ["mulch", "gravel", "topsoil-sand", "concrete", "paint"];
+function currentView(){
+  var h = location.hash.replace(/^#\/?/, "");
+  return h === "" ? "home" : h;
+}
+function route(){
+  var view = currentView();
+  if (["home", "list"].concat(calcIds).indexOf(view) === -1) view = "home";
+  $$(".view").forEach(function(s){ s.classList.toggle("active", s.id === "view-" + view); });
+  $$("[data-nav]").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-nav") === view); });
+  var isCalc = calcIds.indexOf(view) !== -1;
+  $("#stickyBar").hidden = !isCalc;
+  document.body.classList.toggle("has-sticky", isCalc);
+  if (isCalc && lastResult[view]) $("#sbHead").textContent = lastResult[view].head;
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  requestAnimationFrame(function(){ window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+}
+window.addEventListener("hashchange", route);
+$("#sbAdd").addEventListener("click", function(){ addToList(currentView()); });
+
+/* ================= WIRING ================= */
+$$(".field").forEach(function(field){
+  var label = $("label", field), input = $("input, select", field);
+  if (label && input && !input.getAttribute("aria-label"))
+    input.setAttribute("aria-label", label.textContent.replace(/\s+/g, " ").trim());
+});
+calcIds.forEach(function(calcId){
+  var sec = $("#view-" + calcId);
+  $$("input, select", sec).forEach(function(el){
+    el.addEventListener("input", function(){ computers[calcId](); });
+    el.addEventListener("change", function(){ computers[calcId](); });
+  });
+  $("[data-add]", sec).addEventListener("click", function(){ addToList(calcId); });
+  $$("[data-seg]", sec).forEach(function(seg){
+    $$("button", seg).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        $$("button", seg).forEach(function(b){ b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("on"); btn.setAttribute("aria-pressed", "true");
+        segState[calcId][seg.getAttribute("data-seg")] = btn.getAttribute("data-val");
+        if (calcId === "topsoil-sand") applySoilDefaults();
+        if (calcId === "concrete") applyConcreteDefaults();
+        computers[calcId]();
+      });
+    });
+  });
+  $$("[data-toggle]", sec).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-toggle");
+      toggleState[calcId][key] = !toggleState[calcId][key];
+      btn.setAttribute("aria-pressed", String(toggleState[calcId][key]));
+      computers[calcId]();
+    });
+  });
+});
+
+try {
+  applySoilDefaults();
+  applyConcreteDefaults();
+  computeAll();
+  renderList();
+} catch (e) { /* a calculator hiccup must never leave a blank page */ }
+route();
+</script>
+</body>
+</html>
