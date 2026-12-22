@@ -63,11 +63,14 @@ a{color:var(--green-d)}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);min-height:40px}
+.topbar .wrap{max-width:1280px}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:nowrap}
+.unit-toggle,.list-btn{flex:none;white-space:nowrap}
+@media(max-width:980px){.topbar-in{flex-wrap:wrap}}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);min-height:40px;flex-shrink:0;white-space:nowrap}
 .brand img{height:40px;width:auto;flex:none}
-.topbar nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.topbar nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 10px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.topbar nav{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
+.topbar nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 8px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .topbar nav a:hover,.topbar nav a.on{color:var(--green-d);background:var(--green-soft)}
 .unit-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .unit-toggle button{border:0;background:transparent;font-weight:700;font-size:.88rem;padding:7px 14px;border-radius:999px;min-height:36px;color:var(--muted)}
